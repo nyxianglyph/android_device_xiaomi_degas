@@ -20,11 +20,8 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/virtual_ab_ota/launch_with_ven
 # Cross-window blur makes SurfaceFlinger compose with the GPU, which does not
 # fit the 144 Hz frame time on this panel (about half the frames were late
 # while a blurred surface was on screen).
-# Read by vendor/lineage's crdroid.mk, so it has to come before it.
-TARGET_SUPPORTS_BLUR := false
-
-# crDroid's camera face unlock, which the ROM no longer ships unless asked.
-TARGET_FACE_UNLOCK_SUPPORTED := true
+# Read by vendor/lineage's common.mk, so it has to come before it.
+TARGET_ENABLE_BLUR := false
 
 $(call inherit-product, device/xiaomi/degas/device.mk)
 $(call inherit-product, vendor/lineage/config/common_full_phone.mk)
@@ -47,6 +44,7 @@ PRODUCT_BUILD_PROP_OVERRIDES += \
 
 BUILD_FINGERPRINT := Xiaomi/degas_global/degas:16/BP2A.250605.031.A3/OS3.0.305.0.WNEMIXM:user/release-keys
 
-# crDroid
-TARGET_BOOT_ANIMATION_RES := 1080
+# Evolution X
+TARGET_SCREEN_WIDTH := 1220
+TARGET_SCREEN_HEIGHT := 2712
 TARGET_HAS_UDFPS := true

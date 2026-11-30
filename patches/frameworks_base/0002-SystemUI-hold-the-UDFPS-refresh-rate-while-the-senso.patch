@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: nyxianglyph <nyxianglyph@gmail.com>
 Date: Tue, 24 Nov 2026 09:49:37 +0300
-Subject: [PATCH 2/3] SystemUI: hold the UDFPS refresh rate while the sensor
+Subject: [PATCH 2/4] SystemUI: hold the UDFPS refresh rate while the sensor
  area is shown
 
 A device that sets config_udfpsRefreshRate lights its sensor cleanly at
@@ -18,7 +18,7 @@ a mode switch. Devices that leave the config at 0 are not affected.
  1 file changed, 27 insertions(+)
 
 diff --git a/packages/SystemUI/src/com/android/systemui/biometrics/UdfpsController.java b/packages/SystemUI/src/com/android/systemui/biometrics/UdfpsController.java
-index 80a815505..c0f88a6ab 100644
+index 49c2e6ba0..faef6bcce 100644
 --- a/packages/SystemUI/src/com/android/systemui/biometrics/UdfpsController.java
 +++ b/packages/SystemUI/src/com/android/systemui/biometrics/UdfpsController.java
 @@ -53,6 +53,7 @@ import android.os.CancellationSignal;
@@ -58,15 +58,15 @@ index 80a815505..c0f88a6ab 100644
              if (mFingerprintManager != null) {
                  mFingerprintManager.onUdfpsUiEvent(FingerprintManager.UDFPS_UI_OVERLAY_SHOWN,
                          overlay.getRequestId(), mSensorProps.sensorId);
-@@ -1036,6 +1045,7 @@ public class UdfpsController implements DozeReceiver, Dumpable {
+@@ -1041,6 +1050,7 @@ public class UdfpsController implements DozeReceiver, Dumpable {
+             } catch (IllegalArgumentException e) {
+                 Log.w(TAG, "hideUdfpsOverlay | view already detached", e);
              }
- 
-             final boolean removed = mOverlay.hide();
 +            holdRefreshRate(false);
              mKeyguardViewManager.hideAlternateBouncer(
                      /* updateScrim */ true,
                      /* clearDismissAction */ false
-@@ -1055,6 +1065,23 @@ public class UdfpsController implements DozeReceiver, Dumpable {
+@@ -1060,6 +1070,23 @@ public class UdfpsController implements DozeReceiver, Dumpable {
          mOrientationListener.disable();
      }
  

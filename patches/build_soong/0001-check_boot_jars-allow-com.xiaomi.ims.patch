@@ -8,14 +8,17 @@ Subject: [PATCH] check_boot_jars: allow com.xiaomi.ims
  1 file changed, 4 insertions(+)
 
 diff --git a/scripts/check_boot_jars/package_allowed_list.txt b/scripts/check_boot_jars/package_allowed_list.txt
-index f19b12a..8e555a2 100644
+index 37b4a38..a4d9a1d 100644
 --- a/scripts/check_boot_jars/package_allowed_list.txt
 +++ b/scripts/check_boot_jars/package_allowed_list.txt
-@@ -260,3 +260,7 @@ com.camera.camera2.extensions.*
- ###################################################
+@@ -271,6 +271,10 @@ com.camera.camera2.extensions.*
  # Xiaomi Extensions
  com.xiaomi.extensions.*
-+
+ 
 +###################################################
 +# Xiaomi's part of the MediaTek IMS framework
 +com\.xiaomi\.ims
++
+ # MTK adds
+ com\.mediatek\..*
+ 
